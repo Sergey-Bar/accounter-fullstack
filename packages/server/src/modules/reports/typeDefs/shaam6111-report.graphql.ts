@@ -9,17 +9,6 @@ export default gql`
       " the business to report for, which must be within your read scope; the request's business when omitted "
       businessId: UUID
     ): Shaam6111Report! @requiresAuth @requiresAnyRole(roles: ["business_owner", "accountant"])
-    " Not implemented: the field has no resolver, so it always fails. Call shaam6111 once per year instead "
-    shaam6111ByYear(businessId: UUID, fromYear: Int!, toYear: Int!): [Shaam6111Report!]!
-      @requiresAuth
-      @requiresAnyRole(roles: ["business_owner", "accountant"])
-  }
-
-  extend type Mutation {
-    " Not implemented: the field has no resolver, so it always fails and saves nothing "
-    updateShaam6111(businessId: UUID, year: Int!, content: String!): Boolean!
-      @requiresAuth
-      @requiresAnyRole(roles: ["business_owner", "accountant"])
   }
 
   " record of Shaam6111 report "
